@@ -16,7 +16,7 @@ test('Jason owes $100.00', async ({ page }) => {
   await expect(row).toContainText('$100.00');
 });
 
-test('Franks details', async ({ page }) => {
+test('Frank owes $51.00 and has the right email', async ({ page }) => {
   // Use the first table only
   const table = page.locator('#table1');
 
@@ -30,7 +30,7 @@ test('Franks details', async ({ page }) => {
   await expect(row).toContainText('fbach@yahoo.com');
 });
 
-test('Number of rows', async ({ page }) => {
+test('table shows a heading row and 4 people', async ({ page }) => {
   // Use the first table only
   const table = page.locator('#table1');
 
