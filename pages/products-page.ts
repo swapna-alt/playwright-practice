@@ -15,4 +15,9 @@ export class ProductsPage {
   async openCart() {
     await this.page.locator('[data-test="shopping-cart-link"]').click();
   }
+
+    async removeFromCart(productName: string) {
+    const product = this.page.locator('[data-test="inventory-item"]').filter({ hasText: productName });
+    await product.getByRole('button', { name: 'Remove' }).click();
+  }
 }
